@@ -1,0 +1,139 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cybersecurity · Harkirat Singh Bhatia</title><link rel="icon" type="image/svg+xml" sizes="any" href="great-ball.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#111528,#03040c 75%);color:white;font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(92%,1240px);padding:4vh 0}h1{font-size:clamp(34px,4vw,62px);letter-spacing:-.05em;margin:0 0 4%}h1:after{content:'';display:block;background:#185bff;width:1.5em;height:5px;margin-top:.3em}section{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;perspective:1350px}button{font:inherit;color:white;cursor:pointer}button:focus-visible{outline:3px solid #74beff;outline-offset:6px}
+.card{container-type:inline-size;display:block;position:relative;text-align:left;border:1px solid white;border-radius:10%/7%;padding:4%;background:repeating-conic-gradient(from var(--a,12deg),#191d36,#befaff 6deg,#9978ff 11deg,#ffe599 15deg,#fff 17deg,#353456 24deg,#adb8e2 36deg,#191d36 46deg);box-shadow:inset 0 0 0 2px #141827,inset 0 0 0 4px #ffffff96,inset 0 0 5px 6px #141329,0 16px 34px #0009;transition:transform .35s,box-shadow .35s}
+.card>*{display:block;border:1px solid #cee1ff;border-radius:5cqw;box-shadow:0 0 0 2px #101427,0 0 0 3px #f4e1ff90;background:linear-gradient(115deg,#101322 48%,transparent),repeating-radial-gradient(ellipse at 112% 130%,#192038 0 1cqw,#556799 1.12cqw,#101527 1.24cqw)}
+b{font-size:7.3cqw;padding:4cqw 5cqw;letter-spacing:-.04em}small{float:right;font-size:5cqw;margin-top:1cqw}
+.card i{margin:1.5cqw 0;background:url(art.webp) var(--pos) 48%/300% auto;height:94cqw}
+.card span{padding:4cqw 5cqw;font-size:4.55cqw;line-height:1.38;background-color:#111627}
+strong{display:block;font-size:6.35cqw;letter-spacing:-.04em;margin-bottom:1cqw}em{display:block;font-style:normal;border-top:1px solid #ffffff65;margin-top:4cqw;padding-top:3cqw;font-weight:bold;font-size:5cqw}
+.card:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--x) var(--y),#fff5,transparent 42%),linear-gradient(125deg,transparent 38%,#55eaff40,#fc89ff55,#ffdb8050,transparent 61%) var(--x) var(--y)/220% 220%;mix-blend-mode:screen}
+.card.active{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(28px);transition:transform .1s;box-shadow:0 0 38px var(--glow),inset 0 0 6px 5px #141329}.active:after{opacity:1}
+dialog{background:#101422;color:white;border:1px solid #7885ae;border-radius:24px;width:min(90%,510px);padding:32px;line-height:1.6}dialog::backdrop{background:#020413cb;backdrop-filter:blur(8px)}dialog button{float:right;border:1px solid #737d9a;border-radius:22px;background:#20263a;padding:5px 14px}h2{margin:0 0 24px;letter-spacing:-.04em}h3{font-size:16px;color:#aac6ff;margin-bottom:0}p{margin:4px 0 18px;color:#d9dfee}
+@media(max-width:850px){main{max-width:410px;width:88%}section{grid-template-columns:1fr;gap:32px}h1{margin-bottom:32px}}
+@media(prefers-reduced-motion:reduce){.card.active{transform:none}.card:after{display:none}}
+
+body{display:flex;justify-content:center;background:radial-gradient(ellipse at 24% 12%,#12284b,transparent 55%),#070c16;color:#f5f8ff}
+main{display:grid;width:min(95%,1400px);grid-template-columns:84px 32% 1fr;align-items:center;padding:0;margin:5vh auto}
+nav,aside,article.panel{background:#121b2b;border:1px solid #ffffff13;border-radius:16px}
+nav{margin-right:9px;overflow:hidden}a{text-decoration:none;color:inherit}nav a{display:grid;justify-items:center;gap:7px;font:bold 10px Arial;text-transform:uppercase;letter-spacing:.45px;padding:18px 0;border-bottom:1px solid #ffffff12;color:#b6c3d9}svg{width:23px}a:hover,nav a[aria-current]{color:#71c3ff;background:#183050}
+aside{text-align:center;overflow:hidden;position:relative;z-index:1;box-shadow:0 20px 50px #0005}aside svg{width:100%;display:block;background:radial-gradient(ellipse at 50% 100%,#204cba,#081533 80%);clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)}
+h1{font-size:clamp(28px,2.65vw,42px);letter-spacing:-.045em;margin:30px 10px 12px}h1:after{display:none}aside p{color:#8bd1ff;margin-bottom:44px}footer{display:flex;border-top:1px solid #ffffff1a}footer a{flex:1;padding:22px 0;font-size:14px;border-right:1px solid #ffffff15}
+article.panel{height:min(78vh,760px);overflow:auto;margin-left:-12px;padding:clamp(24px,3vw,48px);background:#101827;scrollbar-width:thin;scrollbar-color:#365078 transparent}
+h2{font-size:30px;border-bottom:1px solid #ffffff1c;padding-bottom:21px}h2:first-letter{color:#73beff}p{line-height:1.65;color:#c2ccdc}h3{font-size:18px;color:white}h4{color:#7ac6ff;font-size:14px;margin:26px 0 8px}.skills,section{display:grid;grid-template-columns:1fr 1fr;gap:18px}.skills div{border-top:1px solid #ffffff20}.skills p{font-size:15px}.panel a{color:#83ccff;display:inline-block;margin:12px 0}.panel[hidden]{display:none}section{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:start}.card{max-width:350px;width:100%}
+@media(max-width:900px){main{display:block;max-width:660px;margin:0 auto;width:100%}nav{display:flex;margin:0;position:sticky;top:0;z-index:5;border-radius:0}nav a{flex:1;padding:12px 0}aside{margin:12px}aside svg{height:150px}h1{margin:12px}aside p{margin-bottom:16px}footer a{padding:14px}article.panel{margin:12px;height:auto;overflow:visible;padding:20px}.skills{grid-template-columns:1fr}section{justify-items:center}}
+.photo{width:100%;aspect-ratio:1.12;overflow:hidden;position:relative;background:#111827}.photo img{width:140%;position:absolute;left:-19%;top:-54%;height:auto;display:block}@media(max-width:900px){.photo{max-width:440px;margin:auto}} </style><link rel="stylesheet" href="linear.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="print.css"><header><button id="back" hidden>← Back</button><a class="brand" href="./" aria-label="Portfolio home"><svg width="34" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 27-6-19 16-5 2 4M12 28 9 6l17-3 1 5"/><rect x="16" y="8" width="17" height="22" rx="2" fill="currentColor"/><path stroke="#141412" d="M24.5 13v12m-6-6h12m-10-4 8 8m0-8-8 8"/></svg>Portfolio <sup>’26</sup></a><div class="quick"><a href="#resume">Resume</a><a href="#links">Contact ↗</a></div><button id="sound" aria-pressed="false">Sound off</button><output hidden></output></header>
+<div id="landing" class="outer"><div class="lead"><div class="stamp">Applied Computer Science &nbsp; / &nbsp; USC Aiken</div><h1>Cybersecurity<br><i>Portfolio</i></h1><p>Explore my security labs, the decisions behind them, and what I learned along the way.</p></div><div id="foil"><div id="pack" aria-hidden="true"><div id="body"></div><div id="lid"></div><div id="shine"></div></div><div id="flare"></div></div><div id="intro"><button id="open">Open pack &nbsp; ↗</button><button id="skip">Skip to cards</button></div><div id="hint">Drag across the top seam to tear open</div></div>
+<h1 id="choose" hidden>Pick a <i>card.</i></h1><div id="dock" hidden inert role="navigation" aria-label="Portfolio"><a href="#projects" style="--c:#95c4fc" aria-keyshortcuts="1"><span aria-hidden="true">01 <u>↗</u></span><svg viewBox="0 0 120 120" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true"><path d="M12 42l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 45l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 48l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 51l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 54l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 57l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 60l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 63l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 66l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 69l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 72l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 75l48 -25 48 25 -48 25Z" fill="var(--c)"/><path d="M12 78l48 -25 48 25 -48 25Z" fill="var(--c)"/></svg><label>Projects</label></a><a href="#about" style="--c:#c6adee" aria-keyshortcuts="2"><span aria-hidden="true">02 <u>↗</u></span><svg viewBox="0 0 120 120" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true"><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(0 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(10 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(20 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(30 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(40 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(50 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(70 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(80 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(90 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(100 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(110 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(120 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(130 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(140 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(150 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(160 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="21" transform="rotate(170 60 60)"/></svg><label>About</label></a><a href="#resume" style="--c:#f3d77f" aria-keyshortcuts="3"><span aria-hidden="true">03 <u>↗</u></span><svg viewBox="0 0 120 120" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true"><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(0) scale(1.0) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(5) scale(0.961) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(10) scale(0.922) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(15) scale(0.883) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(20) scale(0.844) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(25) scale(0.8049999999999999) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(30) scale(0.766) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(35) scale(0.727) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(40) scale(0.688) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(45) scale(0.649) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(50) scale(0.61) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(55) scale(0.571) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(60) scale(0.532) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(65) scale(0.493) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(70) scale(0.45399999999999996) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(75) scale(0.41500000000000004) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(80) scale(0.376) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(85) scale(0.33699999999999997) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(90) scale(0.29800000000000004) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(95) scale(0.259) translate(-60 -60)"/><rect x="23" y="23" width="74" height="74" rx="4" transform="translate(60 60) rotate(100) scale(0.21999999999999997) translate(-60 -60)"/></svg><label>Resume</label></a><a href="#notes" style="--c:#a5d9b3" aria-keyshortcuts="4"><span aria-hidden="true">04 <u>↗</u></span><svg viewBox="0 0 120 120" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true"><path d="M9 31 Q34 15 60 30T111 30"/><path d="M9 34 Q34 21 60 33T111 33"/><path d="M9 37 Q34 27 60 36T111 36"/><path d="M9 40 Q34 33 60 39T111 39"/><path d="M9 43 Q34 39 60 42T111 42"/><path d="M9 46 Q34 45 60 45T111 45"/><path d="M9 49 Q34 51 60 48T111 48"/><path d="M9 52 Q34 57 60 51T111 51"/><path d="M9 55 Q34 63 60 54T111 54"/><path d="M9 58 Q34 69 60 57T111 57"/><path d="M9 61 Q34 75 60 60T111 60"/><path d="M9 64 Q34 81 60 63T111 63"/><path d="M9 67 Q34 87 60 66T111 66"/><path d="M9 70 Q34 93 60 69T111 69"/><path d="M9 73 Q34 99 60 72T111 72"/><path d="M9 76 Q34 105 60 75T111 75"/><path d="M9 79 Q34 111 60 78T111 78"/><path d="M9 82 Q34 117 60 81T111 81"/><path d="M9 85 Q34 123 60 84T111 84"/><path d="M9 88 Q34 129 60 87T111 87"/><path d="M9 91 Q34 135 60 90T111 90"/></svg><label>Notes</label></a><a href="#links" style="--c:#fa9985" aria-keyshortcuts="5"><span aria-hidden="true">05 <u>↗</u></span><svg viewBox="0 0 120 120" stroke="currentColor" fill="none" stroke-width="1.45" aria-hidden="true"><g transform="rotate(-27 60 60)"><circle cx="60" cy="60" r="44"/><ellipse cx="60" cy="60" rx="0.0" ry="44"/><ellipse cx="60" cy="60" ry="0.0" rx="44"/><ellipse cx="60" cy="60" rx="5.4" ry="44"/><ellipse cx="60" cy="60" ry="5.4" rx="44"/><ellipse cx="60" cy="60" rx="10.8" ry="44"/><ellipse cx="60" cy="60" ry="10.8" rx="44"/><ellipse cx="60" cy="60" rx="16.200000000000003" ry="44"/><ellipse cx="60" cy="60" ry="16.200000000000003" rx="44"/><ellipse cx="60" cy="60" rx="21.6" ry="44"/><ellipse cx="60" cy="60" ry="21.6" rx="44"/><ellipse cx="60" cy="60" rx="27.0" ry="44"/><ellipse cx="60" cy="60" ry="27.0" rx="44"/><ellipse cx="60" cy="60" rx="32.400000000000006" ry="44"/><ellipse cx="60" cy="60" ry="32.400000000000006" rx="44"/><ellipse cx="60" cy="60" rx="37.800000000000004" ry="44"/><ellipse cx="60" cy="60" ry="37.800000000000004" rx="44"/></g></svg><label>Contact</label></a></div><main hidden>
+<article class="panel" id="projects"><h2>Security projects</h2><div id="stage"><section aria-label="Project carousel"></section></div><div class="packfoot"><div id="caption"></div><div class="row" id="controls"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div></article>
+<article hidden class="panel" id="about"><div class="photo"><img loading="lazy" src="horse.webp" alt="Harkirat Singh Bhatia standing beside a horse painting"></div><h2>Harkirat Singh Bhatia</h2>
+<p>I'm a cybersecurity student at USC Aiken. What drew me to cybersecurity was a simple question I've found myself asking more often as I learn about technology. How secure are the systems we rely on every day?</p>
+<p>I enjoy understanding what makes a system vulnerable and figuring out how to strengthen it. One of the more interesting things I've learned is that a security issue doesn't always have an immediate solution. Sometimes the challenge is deciding how to reduce the risk with the resources available and determining whether those measures are effective.</p>
+<p>Much of my learning happens outside the classroom, where I get to explore ideas at my own pace and put them into practice. Some of my most valuable lessons have come from being wrong about how something works and taking the time to understand why.</p>
+<p>I'm particularly interested in how organizations balance security with the needs of their business. As I develop my skills, I want to become someone who can identify security risks, explain their significance, and help make informed decisions about how to address them.</p>
+</article>
+<article hidden class="panel" id="resume"><h2>Resume</h2><a href="resume.pdf" download="Harkirat_Singh_Bhatia_Resume.pdf">Download resume ↓</a>
+<h2>Education &amp; honors</h2>
+<h4>Aug 2025 – May 2028 (expected)</h4>
+<h3>University of South Carolina Aiken</h3>
+<p>B.S. in Applied Computer Science · Cyber Security concentration<br>3.9/4.0 GPA · Dean’s List</p>
+<h4>June 2025</h4>
+<h3>Vidyalankar Polytechnic</h3>
+<p>Diploma in Computer Science</p>
+<h2>Training &amp; credentials</h2>
+<h4>June – July 2024</h4>
+<h3>Acmegrade · Cybersecurity Training</h3>
+<p>During six weeks of guided labs, I used Nmap to identify hosts and services and Wireshark to examine network traffic. I assessed security weaknesses and chose ways to reduce the risks I found.</p>
+<h4>January 2024</h4>
+<h3>Cisco · Introduction to Cybersecurity</h3>
+<p>Completed Cisco’s introductory cybersecurity course.</p>
+<h2>My skills</h2><div class="skills"><div><h3>Security monitoring</h3><p>Splunk dashboards, Windows sign-in events and alerts</p></div><div><h3>Vulnerability management</h3><p>Nessus scans, firewall rules and follow-up testing</p></div><div><h3>Python automation</h3><p>Log parsing and threat indicator lookups</p></div><div><h3>Systems</h3><p>Ubuntu Server, Windows 11 and VirtualBox</p></div></div><h2>Project experience</h2>
+<ul><li><strong>Splunk</strong> — Built seven dashboard panels and tested a detection rule that grouped six failed sign-ins into one alert.</li>
+<li><strong>Nessus</strong> — Traced a finding to Acer PredatorSense and documented the risk that remained after a firewall change.</li>
+<li><strong>Python</strong> — Built three tools for log analysis, local port checks and threat indicator lookups.</li></ul>
+<a href="#projects">Explore the case studies →</a></article>
+
+<article hidden class="panel" id="notes"><h2>Lab notes</h2><h4>Vulnerability management</h4><h3>What did the second scan prove?</h3><p>I blocked inbound traffic on TCP port 15150 and repeated the Nessus scan on my Windows computer. The same high-severity finding appeared both times.</p><p>The scanner was running on the computer it tested. That told me the service was still reachable locally. I’d need a separate test from another machine to evaluate remote access.</p><a href="#projects" id="read-lab">Read the Nessus case study →</a></article>
+<article hidden class="panel" id="links"><h2>Contact &amp; links</h2><div class="contact"><a href="https://www.linkedin.com/in/harkirat-singh-b-0813b8259" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:harkirat.bhatia2016@gmail.com">Email ↗</a></div><p>Browse my code and lab documentation on GitHub.</p><div><a href="https://github.com/Darth-Revane">GitHub profile ↗</a></div><div><a href="https://github.com/Darth-Revane/splunk-siem-home-lab">Splunk SIEM home lab ↗</a></div><div><a href="https://github.com/Darth-Revane/python-security-automation">Python security automation ↗</a></div></article></main>
+<dialog aria-label="Project case study"><form method=dialog><button>Close</button></form><article></article></dialog>
+<script>
+const data=[
+  [
+    "Splunk SIEM",
+    "Security monitoring",
+    "Six failed sign-ins in five minutes triggered one alert.",
+    "#205aff65",
+    "splunk-siem-home-lab",
+    "I needed to spot repeated Windows sign-in failures without reviewing each event by hand.",
+    "Splunk Enterprise, Universal Forwarder, SPL, Dashboard Studio, Windows 11 and Ubuntu Server.",
+    "I sent Windows logs to Splunk on Ubuntu and grouped failed sign-ins (Event ID 4625) by account, computer and source address. The rule triggers at five failures within a five-minute window.",
+    "Six simulated failures produced one alert. I built seven dashboard panels to compare the burst with other Windows activity.",
+    "The alert tells me a pattern occurred. It takes more context to tell a mistyped password from an attack. I’d next test the rule with failures split across two time windows.",
+    [
+      "Dashboard screenshots",
+      "#dashboard-screenshots"
+    ]
+  ],
+  [
+    "Nessus Lab",
+    "Vulnerability management",
+    "Traced a high-severity finding to Acer PredatorSense.",
+    "#aa60ff65",
+    "nessus-vulnerability-management-lab",
+    "A local scan flagged a directory traversal issue on TCP port 15150. I needed to identify which application owned the port and decide how to reduce exposure.",
+    "Nessus Essentials Plus, PowerShell, Windows Defender Firewall and Windows 11.",
+    "I traced the listening port to Acer PredatorSense with PowerShell, blocked inbound connections on that port and repeated the Nessus scan from the same computer.",
+    "The high-severity finding remained. Medium-severity findings dropped from eight to six, but the local scans couldn’t establish why.",
+    "A local scan alone couldn’t tell me whether the firewall blocked incoming traffic. I documented the remaining risk and identified a follow-up check from another lab computer.",
+    [
+      "Scan evidence",
+      "#comparison-scan"
+    ]
+  ],
+  [
+    "Python Automation",
+    "Security tooling",
+    "Built three tools for log review, port checks and indicator lookups.",
+    "#00eec955",
+    "python-security-automation",
+    "I wanted to automate three checks I repeated during lab work.",
+    "Python, sample authentication logs and the VirusTotal API.",
+    "I wrote a log parser, a localhost-only port checker and a VirusTotal lookup tool. The lookup tool validates inputs, handles API errors and prompts for a private API key at runtime.",
+    "The parser flagged IP addresses with at least three failed logins in a sample log. The other tools report which local ports are open and look up public IP addresses or SHA-256 file hashes.",
+    "A count alone misses timing. Three failures in a minute and three over a week meet the same threshold. I’d add a time window and test both cases.",
+    [
+      "Usage examples",
+      "#run-the-tools"
+    ]
+  ]
+]
+const dialog=document.querySelector('dialog')
+data.forEach(([title,topic,desc,color,repo,problem,tools,work,result,lesson,evidence],n)=>{
+const el=document.createElement('button')
+el.className='card'
+el.style.cssText='--pos:'+n*50+'%;--glow:'+color
+el.innerHTML='<b><small>0'+(n+1)+'</small>'+title+'</b><i></i><span><strong>'+topic+'</strong>'+desc+'<em>Read case study →</em></span>'
+document.querySelector('section').append(el)
+motion(el)
+el.onclick=()=>{
+ el.classList.remove('active')
+ const url='https://github.com/Darth-Revane/'+repo
+ dialog.setAttribute('aria-label',title)
+ const content=dialog.querySelector('article')
+ content.innerHTML='<h2>'+title+'</h2>'+[['Results',result],['Goal',problem],['Approach',work],['Tools',tools],['What I learned',lesson]].map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+'<div class="sources"><a href="'+url+'" target="_blank" rel="noopener">View on GitHub ↗</a><a href="'+url+evidence[1]+'" target="_blank" rel="noopener">'+evidence[0]+' ↗</a></div>'
+ addEvidence(n,content)
+ dialog.showModal()
+ dialog.scrollTop=0
+}
+})
+document.querySelector('#read-lab').onclick=()=>{window.addEventListener("hashchange",()=>{finish();document.querySelectorAll(".card")[1].click()},{once:true})}
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function motion(el){function tilt(e){
+let r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+for(let [k,v] of Object.entries({x:x*100+'%',y:y*100+'%',rx:(.5-y)*17+'deg',ry:(x-.5)*20+'deg',a:x*35+'deg'}))el.style.setProperty('--'+k,v)
+el.classList.add('active')}
+el.onpointermove=el.onpointerdown=tilt
+el.onpointercancel=el.onpointerleave=()=>el.classList.remove('active')
+}
+
+</script><script src="evidence.js"></script><script src="reveal.js"></script></html>
