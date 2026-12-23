@@ -15,12 +15,37 @@ for(let i=0;i<32;i++){
  lid.append(s);strips.push(s);line.push(i*3.125+'% '+(edge(i)-.15)+'%')
 }
 body.style.clipPath='polygon('+line.join(',')+',100% 8%,100% 100%,0 100%)'
+const seam=document.createElement('span')
+seam.id='seam-guide'
+seam.innerHTML='<span></span>'
+pack.append(seam)
+const seamCSS=document.createElement('style')
+seamCSS.textContent=`
+#seam-guide{position:absolute;inset:0 0 auto;height:15%;min-height:0;z-index:9;cursor:ew-resize;touch-action:none}
+#seam-guide:after{content:"";position:absolute;inset:-6px 0 -10px}#seam-guide:before{content:"";position:absolute;left:2%;right:2%;top:55%;height:1px;background:repeating-linear-gradient(90deg,#e0eeffbb 0 5px,transparent 5px 9px);filter:drop-shadow(0 0 2px #003a87)}
+#seam-guide span{position:absolute;left:2%;top:55%;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:100%;background:white;box-shadow:0 0 5px 2px #9debff,0 0 16px 5px #569fff;animation:seamSweep 2.3s ease-in-out infinite}
+#seam-guide span:before{content:"";position:absolute;right:3px;top:3px;width:42px;height:2px;background:linear-gradient(90deg,transparent,white)}
+@keyframes seamSweep{0%,100%{opacity:0}12%,80%{opacity:1}0%{left:3%}90%,100%{left:97%}}
+#seam-guide.active span{animation:none;left:var(--tip)}
+#seam-guide.active:before{opacity:.3}
+#seam-guide.active{cursor:grabbing}
+#landing.unseal #seam-guide{display:none}
+#landing #hint{cursor:ew-resize;touch-action:none;user-select:none}
+@media(prefers-reduced-motion:reduce){#seam-guide span{animation:none}}
+`
+document.head.append(seamCSS)
+let reverse=false,ignoreClick=false,returnFrame=0
 function tear(p){
+ if(!p&&drag===null)reverse=false
+ seam.classList.toggle('active',p>0||drag!==null)
+ seam.style.setProperty('--tip',((reverse?1-p:p)*96+2)+'%')
  for(let i=0;i<32;i++){
- const u=clamp((p*1.33-i/32)/.33),lift=smooth(u),curve=Math.sin(Math.PI*u)
- const y=-(lift*(46-15*i/32)+curve*5)
- strips[i].style.transform='translate3d(0,'+y+'%,'+(curve*5)+'px) rotateY('+(curve*9)+'deg)'
- strips[i].style.filter='brightness('+(1+.45*curve)+')'
+ const pos=(reverse?31-i:i)/32
+ const lift=smooth((p*1.1-pos)/.13)
+ const bend=Math.sin(lift*Math.PI)
+ const y=-(lift*(50+70*Math.max(0,p-pos))+bend*9)
+ strips[i].style.transform='translate3d(0,'+y+'%,'+(bend*6)+'px) rotateX('+(lift*18)+'deg)'
+ strips[i].style.filter='brightness('+(1+.65*bend+.14*lift)+')'
  }
  $('shine').hidden=p>0
 }
@@ -37,7 +62,7 @@ $('sound').onclick=()=>{ac??=new AudioContext();enabled=!enabled;enabled?ac.resu
 const links=[...$('dock').children], main=document.querySelector('main'),count=document.querySelector('output')
 let inner=false,unlocked=false
 function readyProjects(){
- inner=true;mode='sealed';progress=0;lastSound=-1;drag=null;angle=0
+ ignoreClick=false;inner=true;mode='sealed';progress=0;lastSound=-1;drag=null;angle=0
  main.hidden=true;$('landing').className='inner';$('landing').hidden=false
  $('skip').textContent='Skip animation';$('open').textContent='Open projects ↗';$('open').hidden=$('hint').hidden=false
  lid.style.cssText=body.style.transform=body.style.opacity=pack.style.transform=''
@@ -126,12 +151,49 @@ function release(){
  mode='opening';start=performance.now();drag=null;$('landing').classList.add('unseal');sound(true)
 }
 $('open').onclick=release;$('skip').onclick=finish
-pack.onpointerdown=e=>{if(mode!=='sealed'||reduce.matches)return;let r=pack.getBoundingClientRect();if(e.clientY>r.top+r.height*.14)return;drag=e.clientX;pack.setPointerCapture(e.pointerId)}
-pack.onpointermove=e=>{
- if(drag===null)return
- progress=clamp(Math.abs(e.clientX-drag)/pack.clientWidth);tear(progress);if(progress>.63)release()
+function startTear(e){
+ if(mode!=='sealed'||drag!==null||e.isPrimary===false||e.button!==0)return
+ ignoreClick=false
+ if(reduce.matches)return
+ const r=seam.getBoundingClientRect()
+ if(e.currentTarget===pack&&e.clientY>r.bottom+8)return
+ cancelAnimationFrame(returnFrame);progress=0
+ const rect=e.currentTarget===pack?r:e.currentTarget.getBoundingClientRect()
+ reverse=e.clientX>rect.left+rect.width/2
+ drag={id:e.pointerId,x:e.clientX,width:Math.max(1,rect.width),moved:false}
+ e.currentTarget.setPointerCapture(e.pointerId)
+ tear(0)
 }
-pack.onpointerup=pack.onpointercancel=()=>{if(drag!==null){drag=null;if(progress>.2)release();else{progress=0;tear(0)}}}
+function follow(e){
+ if(!drag||e.pointerId!==drag.id)return
+ const dx=e.clientX-drag.x
+ if(!drag.moved&&Math.abs(dx)<4)return
+ drag.moved=true
+ reverse=dx<0
+ progress=clamp(Math.abs(dx)/drag.width)
+ tear(progress)
+ if(progress>=.92){ignoreClick=true;release()}
+}
+function endTear(e){
+ if(!drag||drag.id!==e.pointerId)return
+ const moved=drag.moved
+ drag=null;ignoreClick=moved||e.type!=='pointerup'
+ if(e.type==='pointerup'&&progress>=.35)return release()
+ const from=progress,stamp=performance.now()
+ function restore(now){
+ if(mode!=='sealed'||drag)return
+ progress=from*(1-smooth((now-stamp)/190))
+ tear(progress)
+ if(progress>0)returnFrame=requestAnimationFrame(restore)
+ }
+ restore(stamp)
+}
+for(const surface of [pack,$('hint')]){
+ surface.onpointerdown=startTear
+ surface.onpointermove=follow
+ surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=endTear
+ surface.onclick=()=>{if(!ignoreClick)release();ignoreClick=false}
+}
 function move(d){angle=(Math.round(angle/step)-d)*step;paint(1,1)}
 $('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1)
 function paint(fan,exit,t=5000){
@@ -154,7 +216,7 @@ function frame(now){
  if(mode==='opening'){
  const t=now-start,fly=smooth((t-525)/365)
  if(t<900)tear(progress+(1-progress)*clamp(t/560))
- lid.style.transform='translate3d('+(fly*3)+'%,'+(-fly*4)+'%,0) rotate('+(fly*2)+'deg)'
+ lid.style.transform='translate3d('+(fly*(reverse?-10:10))+'%,'+(-fly*16)+'%,0) rotate('+(fly*(reverse?-10:10))+'deg)'
  lid.style.opacity=1-fly
  body.style.opacity=1-smooth((t-630)/490)
  $('flare').style.transform='translateY('+(-pack.clientHeight*.417)+'px) scaleX('+ease((t-130)/430)+')'
@@ -171,4 +233,5 @@ function frame(now){
 reduce.onchange=()=>{if(reduce.matches&&mode==='opening')finish()}
 tear(0);if(location.hash)finish()
 requestAnimationFrame(frame)
-pack.onclick=release
+
+
