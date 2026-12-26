@@ -6,7 +6,7 @@ const slots=[...deck.children].map((c,i)=>{
  return w
 })
 const strips=[],step=2*Math.PI/3,clamp=t=>Math.max(0,Math.min(t,1)),ease=t=>1-(1-clamp(t))**3,smooth=t=>clamp(t)**2*(3-2*clamp(t))
-let mode='sealed',angle=0,progress=0,start=0,drag=null,last=0,ac,enabled=false,lastSound=-1
+let mode='sealed',angle=0,progress=0,start=0,drag=null,last=0,ac,enabled=true
 const edge=i=>8.3+Math.sin(i*17)*.48
 let line=[]
 for(let i=0;i<32;i++){
@@ -49,20 +49,75 @@ function tear(p){
  }
  $('shine').hidden=p>0
 }
-function sound(noise,freq=600){
- if(!enabled||!ac)return
- const g=ac.createGain(),t=ac.currentTime
- let src
- if(noise){src=ac.createBufferSource();let buf=ac.createBuffer(1,ac.sampleRate*.46,ac.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*(.1+Math.sin(i*.0017)**8);src.buffer=buf}
- else{src=ac.createOscillator();src.frequency.value=freq}
- g.gain.setValueAtTime(noise?.23:.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+(noise?.65:.36));src.connect(g).connect(ac.destination);src.start();src.stop(t+.7)
+const audioButton=$('sound'), AudioEngine=window.AudioContext||window.webkitAudioContext
+let master, noiseBuffer
+const sources=new Set()
+try{enabled=localStorage.getItem('portfolio-audio')!=='off'}catch{enabled=true}
+function displayAudio(){
+ audioButton.hidden=!AudioEngine
+ audioButton.textContent=enabled?'Sound on':'Sound off'
+ audioButton.setAttribute('aria-pressed',String(enabled))
+ audioButton.title=enabled?'Mute sound effects':'Enable sound effects'
 }
-$('sound').onclick=()=>{ac??=new AudioContext();enabled=!enabled;enabled?ac.resume():ac.suspend();$('sound').textContent=enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',enabled);sound(false)}
-
+displayAudio()
+function unlockAudio(){
+ if(!enabled||!AudioEngine)return
+ try{
+  if(!ac||ac.state==='closed'){
+   ac=new AudioEngine()
+   master=ac.createGain()
+   master.gain.value=.76
+   master.connect(ac.destination)
+   noiseBuffer=ac.createBuffer(1,ac.sampleRate,ac.sampleRate)
+   const samples=noiseBuffer.getChannelData(0)
+   for(let i=0;i<samples.length;i++)samples[i]=2*Math.random()-1
+  }
+  if(ac.state!=='running')ac.resume().catch(()=>{enabled=false;displayAudio()})
+ }catch{enabled=false;displayAudio()}
+}
+function fx(kind){
+ if(!enabled||!ac||!master)return
+ const now=ac.currentTime
+ function burst(delay,len,from,to,volume,q){
+  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),amp=ac.createGain(),t=now+delay
+  src.buffer=noiseBuffer
+  filter.type='bandpass';filter.Q.value=q
+  filter.frequency.setValueAtTime(from,t)
+  filter.frequency.exponentialRampToValueAtTime(to,t+len)
+  amp.gain.setValueAtTime(0,t)
+  amp.gain.linearRampToValueAtTime(volume,t+Math.min(.012,len*.16))
+  amp.gain.exponentialRampToValueAtTime(.0001,t+len)
+  src.connect(filter).connect(amp).connect(master)
+  sources.add(src);src.onended=()=>{sources.delete(src);src.disconnect();filter.disconnect();amp.disconnect()}
+  src.start(t,Math.random()*.4,len)
+ }
+ if(kind==='tear'){
+  burst(0,.5,900,4000,.46,.85)
+  for(let i=0;i<22;i++)burst(i*.023,.056,2200+Math.random()*3000,850,.28+Math.random()*.24,1)
+  burst(.49,.14,1800,340,.6,1)
+ }else if(kind==='flip'){
+  burst(0,.19,750,3200,.55,.8);burst(.066,.10,1700,370,.66,.9)
+ }else{
+  burst(0,.085,2400,660,.58,1);burst(.042,.08,1200,390,.42,1)
+ }
+}
+audioButton.onclick=()=>{
+ enabled=!enabled
+ if(enabled){unlockAudio();fx('click')}
+ else for(const s of sources)s.stop()
+ try{localStorage.setItem('portfolio-audio',enabled?'on':'off')}catch{}
+ displayAudio()
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#dock a,#next,#prev,.card')){unlockAudio();fx('flip')}
+},true)
+const audioLayout=document.createElement('style')
+audioLayout.textContent='@media(max-width:600px){header:has(#back:not([hidden])) output{display:none}header #sound{white-space:nowrap;min-height:40px}}'
+document.head.append(audioLayout)
 const links=[...$('dock').children], main=document.querySelector('main'),count=document.querySelector('output')
 let inner=false,unlocked=false
 function readyProjects(){
- ignoreClick=false;inner=true;mode='sealed';progress=0;lastSound=-1;drag=null;angle=0
+ ignoreClick=false;inner=true;mode='sealed';progress=0;drag=null;angle=0
  main.hidden=true;$('landing').className='inner';$('landing').hidden=false
  $('skip').textContent='Skip animation';$('open').textContent='Open projects ↗';$('open').hidden=$('hint').hidden=false
  lid.style.cssText=body.style.transform=body.style.opacity=pack.style.transform=''
@@ -114,7 +169,7 @@ function finish(){
  cleanup()
  if(mode==='open')return
  if(inner)unlocked=true
- mode='open';drag=null;$('landing').hidden=$('sound').hidden=true
+ mode='open';drag=null;$('landing').hidden=true
  $('dock').hidden=$('dock').inert=main.hidden=count.hidden=false
  $('landing').classList.remove('tearing');if(!location.hash)$('dock').classList.add('picker')
  links.forEach(l=>l.getAnimations().forEach(a=>a.cancel()))
@@ -177,6 +232,7 @@ function drawDeal(t){
  const tilt=(origin.x>innerWidth*.6?8:0)*(1-center)+k*3*(1-move)+rot*move
  el.style.opacity=clamp((t-485)/105)
  el.style.transform='translate('+dx+'px,'+dy+'px) perspective(1050px) rotate('+tilt+'deg) rotateY('+(flip<.5?flip*180:(flip-1)*180)+'deg) scale('+scale+')'
+ if(flip>=.5&&!back.dataset.played){back.dataset.played='1';fx('flip')}
  back.style.display=flip<.5?'grid':'none'
  if(inner){
  // Transition the three project cards into their calculated orbit positions.
@@ -217,12 +273,12 @@ function release(){
  $('projects').querySelector('h2').style.visibility=$('projects').querySelector('.packfoot').style.visibility='hidden'
  }
  if(inner)fan()
- mode='opening';start=performance.now();drag=null;$('landing').classList.add('unseal');sound(true)
+ mode='opening';start=performance.now();drag=null;$('landing').classList.add('unseal');unlockAudio();fx('tear')
 }
 $('open').onclick=release;$('skip').onclick=finish
 function startTear(e){
  if(mode!=='sealed'||drag!==null||e.isPrimary===false||e.button!==0)return
- ignoreClick=false
+ ignoreClick=false;unlockAudio()
  const r=seam.getBoundingClientRect()
  if(e.currentTarget===pack&&e.clientY>r.bottom+8)return
  cancelAnimationFrame(returnFrame);progress=0
@@ -240,7 +296,7 @@ function follow(e){
  reverse=dx<0
  progress=clamp(Math.abs(dx)/drag.width)
  tear(progress)
- if(progress>=.92){ignoreClick=true;release()}
+ if(progress>=.92&&e.pointerType==='mouse'){ignoreClick=true;release()}
 }
 function endTear(e){
  if(!drag||drag.id!==e.pointerId)return
@@ -292,7 +348,6 @@ function frame(now){
  $('flare').style.transform='translateY('+(-pack.clientHeight*.417)+'px) scaleX('+ease((t-130)/430)+')'
  $('flare').style.opacity=.58*Math.sin(Math.PI*clamp((t-130)/660))
 
- if(t>720&&lastSound<2&&t>720+(lastSound+1)*270){lastSound++;sound(false,[523,659,784][lastSound])}
  if(t>=duration)finish()
  }else if(mode==='open'){
  angle=(angle+dt*Math.PI/12000)%(2*Math.PI)
@@ -304,6 +359,7 @@ reduce.onchange=()=>{if(reduce.matches&&mode==='opening')finish()}
 if(reduce.matches)$('open').setAttribute('aria-description','Plays a card animation. Choose Skip to cards for instant access.')
 tear(0);if(location.hash)finish()
 requestAnimationFrame(frame)
+
 
 
 
