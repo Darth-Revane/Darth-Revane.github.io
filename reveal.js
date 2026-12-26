@@ -5,7 +5,7 @@ const slots=[...deck.children].map((c,i)=>{
 
  return w
 })
-const strips=[],step=2*Math.PI/3,clamp=t=>Math.max(0,Math.min(t,1)),ease=t=>1-(1-clamp(t))**3,smooth=t=>clamp(t)**2*(3-2*clamp(t))
+const strips=[],step=2*Math.PI/slots.length,clamp=t=>Math.max(0,Math.min(t,1)),ease=t=>1-(1-clamp(t))**3,smooth=t=>clamp(t)**2*(3-2*clamp(t))
 let mode='sealed',angle=0,progress=0,start=0,drag=null,last=0,ac,enabled=true
 const edge=i=>8.3+Math.sin(i*17)*.48
 let line=[]
@@ -235,8 +235,8 @@ function drawDeal(t){
  if(flip>=.5&&!back.dataset.played){back.dataset.played='1';fx('flip')}
  back.style.display=flip<.5?'grid':'none'
  if(inner){
- // Transition the three project cards into their calculated orbit positions.
- const spread=(i===1?1:i===2?-1:0)*Math.min(innerWidth*.275,w*1.12)*move
+ // Transition the project cards into their calculated orbit positions.
+ const spread=Math.sin(i*step)*Math.min(innerWidth*.275,w*1.12)*move
  el.style.transform='translateX('+spread+'px) '+el.style.transform
  if(t>=2990&&!el.dataset.landing){
  el.dataset.landing='yes'
@@ -321,14 +321,14 @@ for(const surface of [pack,$('hint')]){
 function move(d){angle=(Math.round(angle/step)-d)*step;paint(1,1)}
 $('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1)
 function paint(fan,exit,t=5000){
- const chosen=(Math.round(-angle/step)%3+3)%3
+ const chosen=(Math.round(-angle/step)%slots.length+slots.length)%slots.length
  const width=deck.clientWidth,r=Math.max(0,(width-slots[0].offsetWidth*.75)*.46)
  slots.forEach((s,i)=>{
  const a=angle+i*step,d=(1+Math.cos(a))/2,x=Math.sin(a),lift=ease((t-520-i*200)/920)
- const spread=small.matches?.36:1
- const dx=(i===2?-1:i)*r*.78*fan*spread*(1-exit)+r*x*exit
+ const spread=small.matches?.36:1,fanSide=Math.sin(i*step)
+ const dx=fanSide*r*.78*fan*spread*(1-exit)+r*x*exit
  const dy=10-10*lift-13*Math.sin(lift*Math.PI)+(i?2:-4)*fan*(1-exit)+(d-1)*6*exit
- s.style.transform='translate('+dx+'px,'+dy+'%) rotate('+((i===2?-1:i)*13*fan*(1-exit))+'deg) scale('+(.78+.22*lift-(1-d)*.38*exit)+') perspective(950px) rotateY('+(-x*23*exit)+'deg)'
+ s.style.transform='translate('+dx+'px,'+dy+'%) rotate('+(fanSide*13*fan*(1-exit))+'deg) scale('+(.78+.22*lift-(1-d)*.38*exit)+') perspective(950px) rotateY('+(-x*23*exit)+'deg)'
  s.style.zIndex=Math.round(100*d)
  s.style.filter='brightness('+(1-(1-d)*exit*.53)+')'
  s.style.opacity=clamp((t-480-i*170)/180)

@@ -7,7 +7,9 @@ function addEvidence(index,content){
  ]
  if(index===2){
  box.innerHTML='<h3>Inside the log parser</h3><pre><code>if count &gt;= alert_threshold:\n    alert = f"ALERT: {ip_address} had {count} failed login attempts"\n    print(alert)\n    report.write(alert + "\\n")</code></pre><p>The threshold is three. The parser totals failures for each IP before writing a single alert for each address that meets the threshold.</p>'
- }else{
+ }else if(index===3){
+ box.innerHTML='<h3>Test results</h3><pre><code>python -m unittest -v\nRan 21 tests in 0.003s\n\nOK</code></pre><p>Four manual checks also passed: hexadecimal matching, bcrypt structure matching, rejection of malformed input and interactive mode.</p>'
+ }else if(figures[index]){
  box.innerHTML='<h3>Lab screenshots</h3>'
  for(const [src,alt,caption] of figures[index]){
  const fig=document.createElement('figure')
@@ -15,5 +17,5 @@ function addEvidence(index,content){
  box.append(fig)
  }
  }
- content.querySelectorAll('h3')[4].before(box)
+ if(box.childElementCount)content.querySelectorAll('h3')[4].before(box)
 }
