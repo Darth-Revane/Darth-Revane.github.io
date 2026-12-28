@@ -296,6 +296,63 @@ body:has(#landing.outer:not([hidden])) #aurora { opacity:.65 }
  header .quick a { padding:0 6px }
  header #sound { border:0; padding:0 }
 }
+/* React Bits GlareHover, adapted for the five portfolio cards.
+   Streak profile sampled at build time to avoid a second React runtime.
+MIT + Commons Clause License Condition v1.0
+
+Copyright (c) 2026 David Haz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software **as part of an application, website, or product**, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+## Commons Clause Restriction
+
+You may use this Software, including for any commercial purpose, **so long as you do not sell, sublicense, or redistribute the components themselves-whether alone, in a bundle, or as a ported version.**
+
+The same restriction covers the React Bits tools (Background Studio, Texture Lab, Shape Magic, Center Stage, Sound Lab and any tools added later) and the sounds in the sound library. **You may not sell, sublicense, or redistribute the tools or the sounds themselves, or offer the tools or a substantially similar copy of them as a hosted service-whether alone, in a bundle, or as a ported version.**
+
+What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #dock.picker a:not([aria-current])::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(115deg, #ffffff00 0%, #ffffff00 3.125%, #ffffff00 6.25%, #ffffff01 9.375%, #ffffff03 12.5%, #ffffff05 15.625%, #ffffff07 18.75%, #ffffff0a 21.875%, #ffffff0d 25%, #ffffff10 28.125%, #ffffff13 31.25%, #ffffff15 34.375%, #ffffff1c 37.5%, #ffffff33 40.625%, #ffffff51 43.75%, #ffffff67 46.875%, #ffffff6c 50%, #ffffff67 53.125%, #ffffff51 56.25%, #ffffff33 59.375%, #ffffff1c 62.5%, #ffffff15 65.625%, #ffffff13 68.75%, #ffffff10 71.875%, #ffffff0d 75%, #ffffff0a 78.125%, #ffffff07 81.25%, #ffffff05 84.375%, #ffffff03 87.5%, #ffffff01 90.625%, #ffffff00 93.75%, #ffffff00 96.875%, #ffffff00 100%) 100% 50% / 320% 100% no-repeat;
+    mix-blend-mode:screen;
+    opacity:0;
+  }
+  #dock.picker:not([inert]) a:focus-visible::after {
+    animation:foilSweep 650ms ease-in-out;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    #dock.picker:not([inert]) a:hover::after {
+      animation:foilSweep 650ms ease-in-out;
+    }
+  }
+  @keyframes foilSweep {
+    0% {background-position:100% 50%;opacity:0}
+    25%,75% {opacity:1}
+    100% {background-position:0% 50%;opacity:0}
+  }
+}
 </style><script>/*ShaderGradient plane noise adaptation, MIT © ruucm, stone-skipper. Includes glsl-noise, © Ashima Arts and Stefan Gustavson.
 The MIT License
 
