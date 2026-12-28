@@ -132,3 +132,7 @@ main #projects .card i{height:62cqw}
 #landing #lid{transform-origin:50% 4%}
 #landing #lid div{height:10%;background-size:3200% 1000%}
 #landing #flare{height:1px;box-shadow:0 0 6px #fff,0 0 12px #fff9}
+
+/* Keep navigation targets generous at desktop and touch widths. */
+header .quick a, header .brand, header #sound { min-height:44px; display:inline-flex; align-items:center }
+header #sound { border-left:0; padding-right:0 }
